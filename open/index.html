@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moovix</title><meta name="description" content="Moovix: guess the movie by a single frame.">
+<meta property="og:title" content="Moovix"><meta property="og:description" content="Guess the movie by a single frame. Play with friends!">
+<meta property="og:image" content="https://moovix.astra-platforms.com/icon.png">
+<link rel="icon" href="/favicon.png"><style>
+:root{--bg:#0A0A0B;--card:#151517;--line:#26262A;--text:#fff;--muted:#A1A1AA;--dim:#71717A;--accent:#14B8C4}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Inter,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+header img{height:26px;display:block}
+nav{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}nav a{color:var(--muted)}nav a.on{color:var(--text)}
+.lang{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--muted)}
+main{padding:12px 0 56px}
+h1{font-size:34px;line-height:1.2;letter-spacing:-.6px;margin:20px 0 8px}
+h2{font-size:20px;margin:34px 0 8px}
+p,li{color:#D4D4D8}.muted{color:var(--dim);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin:18px 0}
+.hero{text-align:center;padding:48px 0 12px}.hero img.icon{width:96px;height:96px;border-radius:22px}
+.hero h1{font-size:40px}.hero p{color:var(--muted);font-size:18px;max-width:520px;margin:8px auto 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:28px}
+.grid .card{margin:0}.grid b{display:block;margin-bottom:4px}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--dim);font-size:13px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+footer a{color:var(--dim)}
+
+.open{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:24px}
+.open img{width:96px;height:96px;border-radius:22px}.btn{display:inline-block;background:#fff;color:#000;border-radius:999px;padding:14px 28px;font-weight:600;min-width:240px}
+.btn.sec{background:var(--card);color:#fff;border:1px solid var(--line)}.code{font-size:34px;font-weight:700;letter-spacing:6px}</style></head>
+<body><div class="open">
+<img src="/icon.png" alt="Moovix"><h1 style="margin:6px 0 0">Moovix</h1>
+<div id="code" class="code"></div><p id="text" class="muted" style="max-width:360px;margin:0"></p>
+<a id="app" class="btn" href="#"></a><a id="store" class="btn sec" href="https://apps.apple.com/app/id6844143318"></a>
+</div><script>
+(function(){
+  var ru = /^ru/i.test(navigator.language || '');
+  var m = location.pathname.match(/^\/party\/([A-Za-z0-9]{6})\/?$/);
+  var path = m ? 'party/' + m[1].toUpperCase() : '';
+  if (!m && !/^\/open/.test(location.pathname)) { location.replace('/'); return; }
+  var ua = navigator.userAgent || '';
+  var android = /android/i.test(ua), ios = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+  var store = android ? 'https://play.google.com/store/apps/details?id=app.moovix' : 'https://apps.apple.com/app/id6844143318';
+  var scheme = 'moovix://' + path;
+  document.getElementById('code').textContent = m ? m[1].toUpperCase() : '';
+  document.getElementById('text').textContent = m
+    ? (ru ? 'Тебя позвали в игру. Открой Moovix или скачай его, затем введи код комнаты.' : 'You are invited to a game. Open Moovix or get it, then enter the room code.')
+    : (ru ? 'Угадай фильм по одному кадру. Играй с друзьями!' : 'Guess the movie by a single frame. Play with friends!');
+  var app = document.getElementById('app'), st = document.getElementById('store');
+  app.textContent = ru ? 'Открыть в Moovix' : 'Open in Moovix';
+  st.textContent = android ? (ru ? 'Скачать в Google Play' : 'Get it on Google Play') : (ru ? 'Скачать в App Store' : 'Download on the App Store');
+  st.href = store;
+  if (android) {
+    // Chrome opens the app if it is installed and goes to Google Play otherwise.
+    app.href = 'intent://' + path + '#Intent;scheme=moovix;package=app.moovix;S.browser_fallback_url=' + encodeURIComponent(store) + ';end';
+    location.replace(app.href);
+  } else if (ios) {
+    app.href = scheme;
+    var left = false;
+    document.addEventListener('visibilitychange', function(){ if (document.hidden) left = true; });
+    location.href = scheme;
+    setTimeout(function(){ if (!left) location.replace(store); }, 1500);
+  } else {
+    app.style.display = 'none';
+    st.textContent = 'App Store'; st.href = 'https://apps.apple.com/app/id6844143318';
+    var gp = st.cloneNode(); gp.textContent = 'Google Play'; gp.href = 'https://play.google.com/store/apps/details?id=app.moovix'; st.after(gp);
+  }
+})();
+</script></body></html>
