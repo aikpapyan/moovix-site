@@ -36,7 +36,8 @@ footer a{color:var(--dim)}
 (function(){
   var ru = /^ru/i.test(navigator.language || '');
   var m = location.pathname.match(/^\/party\/([A-Za-z0-9]{6})\/?$/);
-  var path = m ? 'party/' + m[1].toUpperCase() : '';
+  var c = location.pathname.match(/^\/open\/challenge\/([0-9a-fA-F-]{36})\/?$/);
+  var path = m ? 'party/' + m[1].toUpperCase() : c ? 'challenge/' + c[1] : '';
   if (!m && !/^\/open/.test(location.pathname)) { location.replace('/'); return; }
   var ua = navigator.userAgent || '';
   var android = /android/i.test(ua), ios = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
@@ -45,6 +46,8 @@ footer a{color:var(--dim)}
   document.getElementById('code').textContent = m ? m[1].toUpperCase() : '';
   document.getElementById('text').textContent = m
     ? (ru ? 'Тебя позвали в игру. Открой Moovix или скачай его, затем введи код комнаты.' : 'You are invited to a game. Open Moovix or get it, then enter the room code.')
+    : c
+    ? (ru ? 'Тебе бросили вызов: те же кадры, кто наберёт больше? Открой Moovix или скачай его.' : 'You have been challenged: same frames, who scores more? Open Moovix or get it.')
     : (ru ? 'Угадай фильм по одному кадру. Играй с друзьями!' : 'Guess the movie by a single frame. Play with friends!');
   var app = document.getElementById('app'), st = document.getElementById('store');
   app.textContent = ru ? 'Открыть в Moovix' : 'Open in Moovix';
